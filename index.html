@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>WDBG</title>
+    <script src="scripts/main.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="scripts/style.css">
+  </head>
+  <body>
+    <div class="navbar">
+      <a href="index.html">Home</a>
+      <a href="games">Games</a>
+      <a href="emulator">Emulator</a>
+      <a href="flash">Flash</a>
+    </div>
+
+    <h1>
+      WDB Games · <span id="viewCount">0 Views</span><br>
+      <span id="message">...</span>
+    </h1>
+
+    <!-- ✨ New: Textbox + Send button -->
+    <div style="margin: 20px;">
+      <input id="textInput" type="text" placeholder="Type something..." style="padding: 6px;">
+      <button id="sendBtn" style="padding: 6px;">Send</button>
+    </div>
+
+    <div class="links-container">
+      <div class="link-box">
+        <a href="settings.html">Settings</a>
+        <p>Customize WDB Games here.</p>
+      </div>
+      <div class="link-box">
+        <a href="changelog.html">Changelog</a>
+        <p>See recent additions to WDB Games here.</p>
+      </div>
+      <div class="link-box">
+        <a href="downloads.html">Downloads</a>
+        <p>Use this to download misc. things.</p>
+      </div>
+      <div class="link-box">
+        <a href="https://tally.so/r/3NdxgG" target="_blank">Tally Forms</a>
+        <p>Suggest a game or report a bug here.</p>
+      </div>
+      <div class="link-box">
+        <a href="https://github.com/wowdabug/wdbg" target="_blank">Github Repo</a>
+        <p>The source code for this website.</p>
+      </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyBKmpmd450Wly7mBl5uMB9K7TKeIwzkJLk",
+        authDomain: "chat-7ba8c.firebaseapp.com",
+        databaseURL: "https://chat-7ba8c-default-rtdb.firebaseio.com",
+        projectId: "chat-7ba8c",
+        storageBucket: "chat-7ba8c.firebasestorage.app",
+        messagingSenderId: "605557322783",
+        appId: "1:605557322783:web:945ab35987b6f29250d12a"
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.database();
+
+      const viewsRef = db.ref("views/home");
+      const messageRef = db.ref("message/home");
+
+      // Load viewCount from Firebase
+      viewsRef.on("value", snapshot => {
+        const views = snapshot.val();
+        document.getElementById("viewCount").innerText = views;
+      });
+
+      // Load message from Firebase
+      messageRef.on("value", snapshot => {
+        const message = snapshot.val();
+        document.getElementById("message").innerText = message;
+      });
+
+      // ✨ NEW: When user sends text, update Firebase value
+      document.getElementById("sendBtn").addEventListener("click", () => {
+        const text = document.getElementById("textInput").value.trim();
+        if (text !== "") {
+          // Replace the viewCount in Firebase
+          viewsRef.set(text);
+
+          // Immediately update on page
+          document.getElementById("viewCount").innerText = text;
+
+          document.getElementById("textInput").value = "";
+        }
+      });
+    </script>
+
+    <script>
+      function toggleCategory(header) {
+        let gamesContainer = header.nextElementSibling;
+        if (gamesContainer.style.display === "grid") {
+          gamesContainer.style.display = "none";
+        } else {
+          gamesContainer.style.display = "grid";
+        }
+      }
+    </script>
+  </body>
+</html>
