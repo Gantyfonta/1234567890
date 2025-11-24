@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <title>WDBG</title>
     <script src="scripts/main.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="scripts/style.css">
-  </head>
-  <body>
+</head>
+
+<body>
     <div class="navbar">
       <a href="index.html">Home</a>
       <a href="games">Games</a>
@@ -16,14 +17,20 @@
     </div>
 
     <h1>
-      WDB Games · <span id="viewCount">0 Views</span><br>
-      <span id="message">...</span>
+      WDB Games · <span id="viewCount">40532111111111111111111</span><br>
+      <span id="message">update over break??</span>
     </h1>
 
-    <!-- ✨ New: Textbox + Send button -->
+    <!-- ✨ Box 1: Change View Count -->
     <div style="margin: 20px;">
-      <input id="textInput" type="text" placeholder="Type something..." style="padding: 6px;">
+      <input id="textInput" type="text" placeholder="Change view count..." style="padding: 6px;">
       <button id="sendBtn" style="padding: 6px;">Send</button>
+    </div>
+
+    <!-- ✨ Box 2: Change Message -->
+    <div style="margin: 20px;">
+      <input id="msgInput" type="text" placeholder="Change message..." style="padding: 6px;">
+      <button id="msgBtn" style="padding: 6px;">Update Message</button>
     </div>
 
     <div class="links-container">
@@ -72,27 +79,29 @@
 
       // Load viewCount from Firebase
       viewsRef.on("value", snapshot => {
-        const views = snapshot.val();
-        document.getElementById("viewCount").innerText = views;
+        document.getElementById("viewCount").innerText = snapshot.val();
       });
 
       // Load message from Firebase
       messageRef.on("value", snapshot => {
-        const message = snapshot.val();
-        document.getElementById("message").innerText = message;
+        document.getElementById("message").innerText = snapshot.val();
       });
 
-      // ✨ NEW: When user sends text, update Firebase value
+      // ✨ Button 1 — change viewCount
       document.getElementById("sendBtn").addEventListener("click", () => {
         const text = document.getElementById("textInput").value.trim();
         if (text !== "") {
-          // Replace the viewCount in Firebase
           viewsRef.set(text);
-
-          // Immediately update on page
-          document.getElementById("viewCount").innerText = text;
-
           document.getElementById("textInput").value = "";
+        }
+      });
+
+      // ✨ Button 2 — change message
+      document.getElementById("msgBtn").addEventListener("click", () => {
+        const text = document.getElementById("msgInput").value.trim();
+        if (text !== "") {
+          messageRef.set(text);
+          document.getElementById("msgInput").value = "";
         }
       });
     </script>
@@ -100,12 +109,10 @@
     <script>
       function toggleCategory(header) {
         let gamesContainer = header.nextElementSibling;
-        if (gamesContainer.style.display === "grid") {
-          gamesContainer.style.display = "none";
-        } else {
-          gamesContainer.style.display = "grid";
-        }
+        gamesContainer.style.display =
+          gamesContainer.style.display === "grid" ? "none" : "grid";
       }
     </script>
-  </body>
+
+</body>
 </html>
